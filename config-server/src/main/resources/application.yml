@@ -1,0 +1,14 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+  profiles:
+    active: native # Using native profile for local filesystem repo for simplicity initially, or git
+  cloud:
+    config:
+      server:
+        git:
+          uri: file:///E:/j2ee/config-repo # Absolute path to local git repo
+          default-label: main

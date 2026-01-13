@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway
+  config:
+    import: "optional:configserver:http://localhost:8888/"
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: ms-business-a
+          uri: lb://ms-business-a
+          predicates:
+            - Path=/api/business-a/**
+        - id: ms-business-b
+          uri: lb://ms-business-b
+          predicates:
+            - Path=/api/business-b/**
+        - id: ms-interface
+          uri: lb://ms-interface
+          predicates:
+            - Path=/api/interface/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
